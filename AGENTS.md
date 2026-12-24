@@ -1,5 +1,27 @@
 # NOMOS agent rules
 
+## Founding question and ambition (owner direction, 2026-09-01, 2026-11-21)
+NOMOS began with the 71-page report "특이점의 형이상학: 뫼르소, 규범적 장의 붕괴와 21세기 알고리즘적 타자" and now audits how institutions move from situated events to person-level attribution, authorized decisions, correction and record afterlives. Keep the early ambition in view; do not let the work shrink into a locally tidy sub-case. If a step is getting local, say so and return to the founding question.
+
+## Claim boundaries
+- Papers may be attacked and borrowed from, but their authority is not our argument (owner, 2026-09-01). Do not dissolve our originality into a paper's vocabulary.
+- NOMOS audits structures and provenance only: it never outputs a person's merit, moral worth, legal guilt, blame, risk or an institutional winner.
+- Every cited paper that we did not write gets a DOI or link (owner, 2026-10-09). If it is not in `RESEARCH_OS_LITERATURE`, it goes to the single Google Doc `00_MISSING_LITERATURE` (re-read, append, read back).
+- Always print the full official name in full (owner, 2026-08-30); no shorthand.
+
+## Working rules
+- Finish what you start: never end a turn on a "start declaration" without a verdict and the next step (owner, 2026-08-29). A court runs to a verdict, a HOLD with its reason, or a named blocker.
+- `main` only; no new branches unless the owner asks (owner, 2026-10-17). Retired code goes to Drive with its SHA verified first.
+- Commit small verified units as `WhoSia <71053804+WhoSia@users.noreply.github.com>`; no AI attribution trailer; GitHub Actions and bots never author commits (owner, 2026-10-04).
+- Evidence labels: FACT / INFERENCE / UNVERIFIED. Never invent a date, number or metadata field.
+- Read with a human eye (owner, 2026-10-09): write for a reader, not for a schema. No AI-flat patterns; no stacked empty caveats.
+- Cleanup: "깨끗한 사람은 남기고 간 자리도 깨끗하다" — scratch files and superseded shells leave the tree once the receipt is saved.
+
+## Code defaults (owner direction, 2026-12-25)
+- Lazy-senior reuse first: prefer existing repo code, the standard library and an already-installed dependency before writing a new helper, wrapper or abstraction. Delete unused helpers instead of keeping them "for later". No speculative frameworks or config layers.
+- Keep it safe: boundary validation, error handling, security boundaries and small tests stay mandatory; "lazy" never means skipping checks.
+- Native speed only where measured: rewrite a path in Rust (or another native language) only when profiling shows it is the hot path, and record the measured before/after numbers in the receipt. No full rewrite by language taste.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
