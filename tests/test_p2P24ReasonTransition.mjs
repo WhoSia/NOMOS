@@ -38,10 +38,12 @@ assert.deepEqual(mismatch, {
 assert.equal(assessReasonTransition({ before: original, after: original }).afterProvenance, null);
 assert.deepEqual(run(record([])).afterProvenance, {});
 assert.deepEqual(derivative.correctedUseGate, {
-  correctionDate: 'before', withdrawnAncestorCited: true, status: 'receipt-unestablished',
+  correctionDate: 'before', receipt: 'unobserved', withdrawnAncestorCited: true,
+  status: 'receipt-unestablished',
 });
 assert.deepEqual(maintained.correctedUseGate, {
-  correctionDate: 'before', withdrawnAncestorCited: false, status: 'no-withdrawn-citation',
+  correctionDate: 'before', receipt: 'unobserved', withdrawnAncestorCited: false,
+  status: 'no-withdrawn-citation',
 });
 assert.throws(() => run(record([reason('same', 'old'), reason('same', 'memo')])), TypeError);
 

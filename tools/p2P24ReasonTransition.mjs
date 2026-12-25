@@ -69,7 +69,7 @@ function traceSources(ids, graph, withdrawn) {
   };
 }
 
-export function assessReasonTransition({ before, after, correction = null, sources }) {
+export function assessReasonTransition({ before, after, correction = null, sources, receipt = null }) {
   for (const field of scopeFields) {
     requireId(before[field]);
     requireId(after[field]);
@@ -101,6 +101,9 @@ export function assessReasonTransition({ before, after, correction = null, sourc
 
   let afterProvenance = null;
   let correctedUseGate = null;
+  if (receipt !== null && correction === null) {
+    throw new TypeError('A recipient receipt requires a correction record');
+  }
   if (correction !== null && later !== null) {
     requireId(correction.locator);
     requireDate(correction.date);
@@ -110,6 +113,18 @@ export function assessReasonTransition({ before, after, correction = null, sourc
       throw new TypeError('Expected at least one explicitly withdrawn source');
     }
     const correctionDate = orderDates(correction.date, after.date);
+    let receiptState = 'unobserved';
+    if (receipt !== null) {
+      requireId(receipt.locator);
+      requireDate(receipt.date);
+      requireId(receipt.version);
+      if (receipt.date < correction.date) {
+        throw new RangeError('A receipt of the corrected version cannot predate the correction');
+      }
+      receiptState = receipt.version === correction.correctedVersion
+        ? orderDates(receipt.date, after.date)
+        : 'version-mismatch';
+    }
     const withdrawn = new Set(correction.withdrawnSources.map(requireId));
     const graph = new Map(Object.entries(sources).map(([id, parents]) => {
       requireId(id);
@@ -129,7 +144,8 @@ export function assessReasonTransition({ before, after, correction = null, sourc
     if (correctionDate === 'after') status = 'correction-after-decision';
     else if (correctionDate === 'same-day') status = 'correction-order-unresolved';
     else if (!withdrawnAncestorCited) status = 'no-withdrawn-citation';
-    correctedUseGate = { correctionDate, withdrawnAncestorCited, status };
+    else if (receiptState === 'before') status = 'post-receipt-citation';
+    correctedUseGate = { correctionDate, receipt: receiptState, withdrawnAncestorCited, status };
   }
   return { matched: true, outcome, statedReasons, afterProvenance, correctedUseGate };
 }
