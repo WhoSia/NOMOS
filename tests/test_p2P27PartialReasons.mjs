@@ -6,6 +6,7 @@ const decision = { ...scope, outcome: 'maintained', reasons: null, reasonCoverag
 const notice = { ...scope, authority: 'TSC', outcome: 'removed', reasons: null };
 assert.deepEqual(assessReasonTransition({ before: decision, after: notice }), {
   matched: false, outcome: 'unknown', statedReasons: null, afterProvenance: null,
+  correctedUseGate: null,
 });
 
 // Constructed same-authority controls, separate from the actual records above.

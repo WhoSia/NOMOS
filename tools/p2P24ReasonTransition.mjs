@@ -7,6 +7,22 @@ function requireId(value) {
   return value;
 }
 
+function requireDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new TypeError('Expected a date in YYYY-MM-DD form');
+  }
+  const parsed = new Date(value);
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
+    throw new RangeError('Expected a valid calendar date');
+  }
+  return value;
+}
+
+function orderDates(left, right) {
+  if (left < right) return 'before';
+  return left === right ? 'same-day' : 'after';
+}
+
 function indexReasons(record) {
   if (record.reasonCoverage !== undefined &&
       !['complete', 'partial'].includes(record.reasonCoverage)) {
@@ -59,7 +75,10 @@ export function assessReasonTransition({ before, after, correction = null, sourc
     requireId(after[field]);
   }
   if (scopeFields.some(field => before[field] !== after[field])) {
-    return { matched: false, outcome: 'unknown', statedReasons: null, afterProvenance: null };
+    return {
+      matched: false, outcome: 'unknown', statedReasons: null, afterProvenance: null,
+      correctedUseGate: null,
+    };
   }
   for (const record of [before, after]) {
     if (record.outcome !== null) requireId(record.outcome);
@@ -81,20 +100,36 @@ export function assessReasonTransition({ before, after, correction = null, sourc
   } : null;
 
   let afterProvenance = null;
+  let correctedUseGate = null;
   if (correction !== null && later !== null) {
     requireId(correction.locator);
+    requireDate(correction.date);
+    requireId(correction.correctedVersion);
+    requireDate(after.date);
     if (!Array.isArray(correction.withdrawnSources) || !correction.withdrawnSources.length) {
       throw new TypeError('Expected at least one explicitly withdrawn source');
     }
+    const correctionDate = orderDates(correction.date, after.date);
     const withdrawn = new Set(correction.withdrawnSources.map(requireId));
     const graph = new Map(Object.entries(sources).map(([id, parents]) => {
       requireId(id);
       if (!Array.isArray(parents)) throw new TypeError('Expected a list of source parents');
       return [id, parents.map(requireId)];
     }));
-    afterProvenance = Object.fromEntries([...later].map(([id, refs]) => [
-      id, traceSources(refs, graph, withdrawn),
-    ]));
+    let withdrawnAncestorCited = null;
+    if (correctionDate === 'before') {
+      afterProvenance = Object.fromEntries([...later].map(([id, refs]) => [
+        id, traceSources(refs, graph, withdrawn),
+      ]));
+      withdrawnAncestorCited = Object.values(afterProvenance).some(
+        provenance => provenance.withdrawnSources.length > 0,
+      );
+    }
+    let status = 'receipt-unestablished';
+    if (correctionDate === 'after') status = 'correction-after-decision';
+    else if (correctionDate === 'same-day') status = 'correction-order-unresolved';
+    else if (!withdrawnAncestorCited) status = 'no-withdrawn-citation';
+    correctedUseGate = { correctionDate, withdrawnAncestorCited, status };
   }
-  return { matched: true, outcome, statedReasons, afterProvenance };
+  return { matched: true, outcome, statedReasons, afterProvenance, correctedUseGate };
 }

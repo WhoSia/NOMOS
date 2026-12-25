@@ -35,7 +35,11 @@ const after = {
   reasons: [{ id: 'new', locator: 'p. 4', evidence: ['derived'] }],
 };
 assert.deepEqual(auditDecisionRecordPair({
-  before, after, correction: { locator: 'correction notice', withdrawnSources: ['withdrawn'] },
+  before, after,
+  correction: {
+    locator: 'correction notice', date: '2018-01-15', correctedVersion: 'v2',
+    withdrawnSources: ['withdrawn'],
+  },
   sources: { derived: ['withdrawn'], withdrawn: [] },
 }), {
   status: 'separate-decisions',
@@ -43,6 +47,9 @@ assert.deepEqual(auditDecisionRecordPair({
     matched: true, outcome: 'same',
     statedReasons: { added: ['new'], omitted: ['old'], changedCitations: [] },
     afterProvenance: { new: { withdrawnSources: ['withdrawn'], unresolvedSources: [] } },
+    correctedUseGate: {
+      correctionDate: 'before', withdrawnAncestorCited: true, status: 'receipt-unestablished',
+    },
   },
 });
 for (const [changes, status] of [

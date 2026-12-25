@@ -12,7 +12,10 @@ const post = {
   ...before, date: '2025-03-01', actId: 'new-decision', locator: 'new-record',
   reasons: [{ id: 'new-basis', locator: 'new-reason', evidence: ['independent'] }],
 };
-const correction = { locator: 'authenticated correction', withdrawnSources: ['retracted'] };
+const correction = {
+  locator: 'authenticated correction', date: '2025-02-01', correctedVersion: 'v2',
+  withdrawnSources: ['retracted'],
+};
 
 const independent = auditDecisionRecordPair({
   before, after: post, correction, sources: { independent: [], retracted: [] },
