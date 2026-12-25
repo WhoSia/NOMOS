@@ -8,7 +8,7 @@ NOMOS studies how institutions move from situated events to interpretations, per
 
 ## Current research
 
-A correction changes a source record. A recipient may still retain, consult or rely on an earlier version, and a later decision can apply a different authority or legal question. The current research asks what would establish authorized use of corrected evidence in an identified receiving decision. [Current research](research/current.md) · [Purpose-bound record afterlives](spec/purpose-bound-record-afterlives-885.md) · [Source-authority correction](docs/source-authority-correction-885.md).
+A correction changes a source record. A recipient may still retain, consult or rely on an earlier version, and a later decision can apply a different authority or legal question. The current research asks what would establish authorized use of corrected evidence in an identified receiving decision. [Current research](research/current.md) · [Authorized-use gate](docs/research/p2-p40-authorized-use-gate.md) · [Purpose-bound record afterlives](spec/purpose-bound-record-afterlives-885.md) · [Source-authority correction](docs/source-authority-correction-885.md).
 
 [Verification](VERIFY.md) · [Research genealogy](docs/genealogy.md) · [Constitution](docs/constitution.md).
 

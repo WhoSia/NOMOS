@@ -77,3 +77,20 @@ These are structure checks of already-held records, not new observations. No obs
 - *Federal Water*: the orders are agency acts in a different procedural posture; no recipient-version record is held.
 
 The gate therefore registers, for every held anchor, the bridge that is missing rather than a correction-failure outcome.
+
+## Result — 2026-12-25
+
+The gate is implemented in the [P2-P24 reason-transition checker](../../tools/p2P24ReasonTransition.mjs) and reached through the unchanged [P2-P31 decision-record entry point](../../tools/p2P31DecisionRecordPair.mjs). [Synthetic controls](../../tests/test_p2P40AuthorizedUseGate.mjs) cover the ten pre-registered cases above; all ten returned the fixed outcome and no refuting result appeared. The P2-P24, P2-P27 and P2-P31 regression files were updated to supply a correction date and corrected version. The P2-P39 negative-control file had never been listed in the workflow's explicit `node tests/...` steps; together with the P2-P40 file it runs green locally on Node 22.14.0 and in a local replay of every current CI step, but adding the two lines to `.github/workflows/ci.yml` could not be pushed because the connected GitHub credential is a GitHub App token without `workflows` permission. That workflow edit remains pending.
+
+A correction record without `date` or `correctedVersion` is now rejected at the boundary, so no caller can receive an unordered withdrawn-ancestor trace. The statement in the [P2-P24 protocol](p2-p24-reason-transition-protocol.md) that date order lies outside the implementation is narrowed to the ordering of correction and receipt against the later decision.
+
+### Recorded limits
+
+- A receipt record is a reader-coded locator, date and version, not an authenticated digital receipt; authenticity remains a provenance-review duty.
+- `post-receipt-citation` shows only that a later stated reason still traces to a withdrawn source after the recipient record establishes receipt. It does not show actual reliance, improper persistence, illegality or a changed outcome.
+- Purpose-bound use permission (0.885) is not modelled: lawfully authorized use of a retained record is indistinguishable from stale reuse at this layer.
+- No held case enters the gate (see the anchors above); the gate has not been applied to any real receiving decision.
+
+### Next bridge
+
+The next observation that could turn this synthetic gate into a real result is an authenticated recipient record of a specific corrected version, dated before a distinct later decision by the same deciding authority on the same question, with stated reasons. The P0 rows of the [missing-evidence register](p2-p37-missing-evidence-register.md) remain the acquisition targets.

@@ -1,4 +1,4 @@
-# NOMOS-0.885 — Current research, P2-P39
+# NOMOS-0.885 — Current research, P2-P40
 
 NOMOS asks when an institution can carry an observation forward as an authorized judgment about a person, and what a later correction changes for each recipient. Retention, disclosure, present use, authority to decide and observable consequences require distinct evidence. [Current formal specification](../spec/purpose-bound-record-afterlives-885.md) · [Research genealogy](../docs/genealogy.md).
 
@@ -35,3 +35,7 @@ The [Steblay 2006 full paper](https://drive.google.com/file/d/1VPWCPr_PTmO5nPnaN
 **Research direction:** re-center the original Camus problem of act-relative versus person-wide warrant; keep legal case files as carefully bounded analogues, test ordinary source/provenance and legal analyses with the same primary texts, and do not promote beyond NOMOS-0.885 without a successful independent strong-rival test.
 
 The CFPB's withdrawn 2024 advisory is a historical source. [Source-authority correction](../docs/source-authority-correction-885.md).
+
+## P2-P40 — Dated correction, receipt and the authorized-use gate
+
+The [authorized-use gate](../docs/research/p2-p40-authorized-use-gate.md) adds the two bridges the decision-pair audit was missing. A correction now carries an act date and corrected version, and an optional recipient receipt record must link receipt to that specific version before the later decision. Withdrawn-ancestor provenance is computed only when the correction precedes the later decision; a same-day order stays unresolved and a later correction is anachronistic. A later reason citing withdrawn material is reported as `post-receipt-citation` only when the recipient record establishes receipt before the decision; otherwise the status is `receipt-unestablished` and transmission failure cannot be excluded. The [synthetic controls](../tests/test_p2P40AuthorizedUseGate.mjs) matched all ten pre-registered outcomes. No held case enters the gate. Purpose-bound use permission, actual reliance and outcomes remain unestablished, and the research head does not advance beyond NOMOS-0.885.
