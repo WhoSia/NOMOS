@@ -8,7 +8,9 @@ NOMOS studies how institutions move from situated events to interpretations, per
 
 ## Current research
 
-A correction changes a source record. A recipient may still retain, consult or rely on an earlier version, and a later decision can apply a different authority or legal question. The current research asks what would establish authorized use of corrected evidence in an identified receiving decision, and whether a recorded use permission covering the stated purpose and every cited withdrawn source separates lawful narrow reuse from a stale citation. [Current research](research/current.md) · [Authorized-use gate](docs/research/p2-p40-authorized-use-gate.md) · [Use-permission gate](docs/research/p2-p41-purpose-bound-use-permission-gate.md) · [Purpose-bound record afterlives](spec/purpose-bound-record-afterlives-885.md) · [Source-authority correction](docs/source-authority-correction-885.md).
+A correction changes a source record. A recipient may still retain, consult or rely on an earlier version, and a later decision can apply a different authority or legal question. The current research asks what would establish authorized use of corrected evidence in an identified receiving decision, and whether a recorded use permission covering the stated purpose and every cited withdrawn source separates lawful narrow reuse from a stale citation. [Current research](research/current.md) · [Authorized-use gate](docs/research/p2-p40-authorized-use-gate.md) · [Use-permission gate](docs/research/p2-p41-purpose-bound-use-permission-gate.md) · [Purpose-bound record afterlives](spec/purpose-bound-record-afterlives-885.md) · [Source-authority correction](docs/source-authority-correction-885.md) · [Origin-drift gate](docs/origin-drift-gate.md).
+
+A standing [origin-drift gate](docs/origin-drift-gate.md) reports when consecutive research gates stay in one domain without returning to the founding question.
 
 [Verification](VERIFY.md) · [Research genealogy](docs/genealogy.md) · [Constitution](docs/constitution.md).
 

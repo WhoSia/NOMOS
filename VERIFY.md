@@ -54,9 +54,10 @@ node tests/test_observationAuthority865.mjs
 node tests/test_p2P39DecisionPairNegativeControls.mjs
 node tests/test_p2P40AuthorizedUseGate.mjs
 node tests/test_p2P41UsePermissionGate.mjs
+node tests/test_originDriftGate.mjs
 ```
 
-The three decision-pair files also run when `node tests/test_p2P32DecisionAuthority.mjs` (a listed CI step) is executed. These are model-relative only. The 0.865 readback-root rule has not been independently certified against real institutions, and the P2-P39/P2-P40/P2-P41 decision-pair controls are synthetic: no held case establishes receipt of a corrected version, or a recorded use permission, before a later decision. See `research/current.md` for current research state.
+The three decision-pair files also run when `node tests/test_p2P32DecisionAuthority.mjs` (a listed CI step) is executed, and that entry point now imports the origin-drift gate as well. These are model-relative only. The 0.865 readback-root rule has not been independently certified against real institutions, and the P2-P39/P2-P40/P2-P41 decision-pair controls are synthetic: no held case establishes receipt of a corrected version, or a recorded use permission, before a later decision. The origin-drift gate reads direction only (see `docs/origin-drift-gate.md`); a `WATCH` or `LOCALIZATION-DRIFT` is not a research verdict. See `research/current.md` for current research state.
 
 ## Current executable surfaces
 

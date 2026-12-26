@@ -56,9 +56,31 @@ Controls are in [tests/test_originDriftGate.mjs](../tests/test_originDriftGate.m
 
 Refuting result: a control that yields another status, window or warning; a `LOCALIZATION-DRIFT` produced by fewer than `threshold` consecutive localized steps, by steps in different domains, or by a run containing an origin return or a neutral step; a drift window that is not reported in `windows`; or a live head that stays `LOCALIZATION-DRIFT` silently.
 
-## 4. Result
+## 4. Result — 2026-12-26
 
-Pending the implementation run.
+`node tests/test_originDriftGate.mjs`: all controls pass; the live research head reads:
+
+```text
+origin-drift gate · research head research/current.md · 5 steps · threshold 3
+status: WATCH
+origin returns: P2-P38, P2-P39
+max localized run: 2 (P2-P40..P2-P41, record-afterlife)
+WATCH: P2-P40..P2-P41 (2 of 3 consecutive localized steps in record-afterlife); one more step without an origin return triggers localization-drift
+```
+
+- **Research head (P2-P37 … P2-P41)** — `WATCH`, not drift. P2-P38 and P2-P39 return to the origin; P2-P40 and P2-P41 are two consecutive localized steps in `record-afterlife`. One more localized gate without an origin return produces `LOCALIZATION-DRIFT`.
+- **Commit history, P2-P37 … P2-P41 era** (`git log --reverse --format='%h %ad %s' --date=short 57e7540^..HEAD`, 30 commits) — `LOCALIZATION-DRIFT`:
+
+```text
+status: LOCALIZATION-DRIFT
+origin returns: 9aaa215, 87a71ac, dae4b60
+max localized run: 8 (2b68ef0..acaa1f1, record-afterlife)
+WATCH: 9a0898a..2bb3880 (2 of 3 consecutive localized steps in person-attribution)
+LOCALIZATION-DRIFT: 2b68ef0..acaa1f1 (8 consecutive localized steps in record-afterlife, threshold 3); cases: none
+```
+
+  The eight-commit window is the P2-P40 work (`2b68ef0`, `f2aacbe`, `c4c665c`, `7636768`) immediately followed by the P2-P41 work (`7ca2615`, `0c58367`, `babafbb`, `acaa1f1`). Commit subjects are thin text: a subject that matches no domain (for example `c41cfc3`, `7e343e5`) ends the run, so this count is conservative.
+- **CI** — `tests/test_p2P32DecisionAuthority.mjs` (listed in `ci.yml`) imports `tests/test_originDriftGate.mjs`, following the same import-chain the P2-P39/P2-P40/P2-P41 files use, so the guard runs inside CI without a workflow edit. Node test files: 62/62 pass; Python unit tests: 129/129 OK.
 
 ## 5. Honest direction review — the 2026-11-21 warning
 
