@@ -3,6 +3,8 @@
 import './test_p2P39DecisionPairNegativeControls.mjs';
 import './test_p2P40AuthorizedUseGate.mjs';
 import './test_p2P41UsePermissionGate.mjs';
+// Standing origin-drift guard (docs/origin-drift-gate.md) has no ci.yml step either.
+import './test_originDriftGate.mjs';
 import assert from 'node:assert/strict';
 import { auditDecisionRecordPair } from '../tools/p2P31DecisionRecordPair.mjs';
 
