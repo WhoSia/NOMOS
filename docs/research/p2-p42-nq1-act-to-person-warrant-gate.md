@@ -87,3 +87,23 @@ This is a structure coding of passages the repository has already read ([P2-P24 
 - `warrant`: none recorded.
 
 Fixed expectation: `normAsserted: true`, `warrant: 'norm-asserted'`, `groundEvents: null`, `status: 'person-wide-unwarranted'`. The gate names the transition the passage represents: a norm supplied inside the hearing turns an act-relative judgment toward a person-wide claim, and no recorded person-wide warrant carries it. The gate does not decide whether the prosecution's premise was itself just, whether mourning duties bind, or what the jurors concluded.
+
+## Result — 2026-12-26
+
+The gate is implemented in [tools/nq1ActToPersonWarrantGate.mjs](../../tools/nq1ActToPersonWarrantGate.mjs) and its [synthetic controls](../../tests/test_nq1ActToPersonWarrantGate.mjs) cover the twelve pre-registered cases above; all twelve returned the fixed outcome on the first run and no refuting result appeared. The *L'Étranger* literary anchor returned `normAsserted: true`, `warrant: 'norm-asserted'`, `groundEvents: null`, `status: 'person-wide-unwarranted'`, as fixed before the run.
+
+The gate has no `ci.yml` step (the workflow's explicit list cannot be edited from the connected credential). The CI-listed [P2-P32 decision-authority entry point](../../tests/test_p2P32DecisionAuthority.mjs) now imports the NQ-1 test file alongside the P2-P39/P2-P40/P2-P41 files and the origin-drift test. The origin-drift test's live-head control used to splice a literal `## P2-P42` section into the head; with P2-P42 now a real gate the splice produced a duplicate id. The control now takes the next unused gate number from the live head, so advancing the research head no longer breaks it.
+
+### Re-run of the origin-drift gate after the return
+
+`node tools/originDriftGate.mjs research/current.md` on the six-step head:
+
+```text
+origin-drift gate · research head research/current.md · 6 steps · threshold 3
+status: WATCH
+origin returns: P2-P38, P2-P39, P2-P42
+max localized run: 2 (P2-P40..P2-P41, record-afterlife)
+WATCH: P2-P40..P2-P41 (2 of 3 consecutive localized steps in record-afterlife); one more step without an origin return triggers localization-drift
+```
+
+The origin return of P2-P42 is recorded and the record-afterlife run stops at P2-P41, but the `status` field stays `WATCH`: the gate keeps every window of two or more consecutive localized steps in the head, and the P2-P40..P2-P41 watch window is still listed before the reset. `status` is therefore a statement about the whole head, not about the last step alone, and adding one origin-returning gate does not flip it to `CLEAR`. The commit-history mode likewise still reports the historical eight-commit `record-afterlife` window because it stays inside the queried range; the new commits are recorded there as origin returns, not as localized steps. A `WATCH` that is followed by an origin return is the gate doing its job: it shows where the local run was and that the head came back.
