@@ -53,9 +53,10 @@ node tests/test_consequenceRepair864.mjs
 node tests/test_observationAuthority865.mjs
 node tests/test_p2P39DecisionPairNegativeControls.mjs
 node tests/test_p2P40AuthorizedUseGate.mjs
+node tests/test_p2P41UsePermissionGate.mjs
 ```
 
-These are model-relative only. The 0.865 readback-root rule has not been independently certified against real institutions, and the P2-P39/P2-P40 decision-pair controls are synthetic: no held case establishes receipt of a corrected version before a later decision. See `research/current.md` for current research state.
+The three decision-pair files also run when `node tests/test_p2P32DecisionAuthority.mjs` (a listed CI step) is executed. These are model-relative only. The 0.865 readback-root rule has not been independently certified against real institutions, and the P2-P39/P2-P40/P2-P41 decision-pair controls are synthetic: no held case establishes receipt of a corrected version, or a recorded use permission, before a later decision. See `research/current.md` for current research state.
 
 ## Current executable surfaces
 
