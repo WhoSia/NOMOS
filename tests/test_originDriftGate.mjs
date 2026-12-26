@@ -152,17 +152,19 @@ const live = assessOriginDrift(parseResearchHead(
 assert.notEqual(live.status, 'LOCALIZATION-DRIFT');
 assert.equal(live.stepCount >= 5, true);
 assert.equal(live.originReturns.includes('P2-P38'), true);
-console.log(`P2-P41 origin-drift gate: research head status ${live.status} (`
+console.log(`origin-drift gate: research head status ${live.status} (`
   + `${live.stepCount} steps, origin returns: ${live.originReturns.join(', ')}, `
   + `max localized run ${live.maxLocalizedRun.length} ${live.maxLocalizedRun.from}..${live.maxLocalizedRun.to})`);
 
 // 13. A drift written into the live-head shape is still caught by the same rule.
+const liveText = readFileSync(new URL('../research/current.md', import.meta.url), 'utf8');
+const nextNumber = Math.max(...parseResearchHead(liveText).map(step => Number(step.id.slice(4)))) + 1;
+const nextId = `P2-P${nextNumber}`;
 const headWithDrift = parseResearchHead(
-  readFileSync(new URL('../research/current.md', import.meta.url), 'utf8')
-    .replace('## P2-P41 — Purpose-bound use permission after receipt',
-      '## P2-P42 — Another purpose-bound use-permission gate\n\n'
-      + 'Another correction receipt use-permission field.\n\n'
-      + '## P2-P41 — Purpose-bound use permission after receipt'),
+  liveText.replace('## P2-P41 — Purpose-bound use permission after receipt',
+    `## ${nextId} — Another purpose-bound use-permission gate\n\n`
+    + 'Another correction receipt use-permission field.\n\n'
+    + '## P2-P41 — Purpose-bound use permission after receipt'),
 );
 assert.equal(assessOriginDrift(headWithDrift).status, 'LOCALIZATION-DRIFT');
 
