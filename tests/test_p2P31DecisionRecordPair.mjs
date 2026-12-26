@@ -49,7 +49,7 @@ assert.deepEqual(auditDecisionRecordPair({
     afterProvenance: { new: { withdrawnSources: ['withdrawn'], unresolvedSources: [] } },
     correctedUseGate: {
       correctionDate: 'before', receipt: 'unobserved', withdrawnAncestorCited: true,
-      status: 'receipt-unestablished',
+      usePermission: null, status: 'receipt-unestablished',
     },
   },
 });

@@ -39,11 +39,11 @@ assert.equal(assessReasonTransition({ before: original, after: original }).after
 assert.deepEqual(run(record([])).afterProvenance, {});
 assert.deepEqual(derivative.correctedUseGate, {
   correctionDate: 'before', receipt: 'unobserved', withdrawnAncestorCited: true,
-  status: 'receipt-unestablished',
+  usePermission: null, status: 'receipt-unestablished',
 });
 assert.deepEqual(maintained.correctedUseGate, {
   correctionDate: 'before', receipt: 'unobserved', withdrawnAncestorCited: false,
-  status: 'no-withdrawn-citation',
+  usePermission: null, status: 'no-withdrawn-citation',
 });
 assert.throws(() => run(record([reason('same', 'old'), reason('same', 'memo')])), TypeError);
 

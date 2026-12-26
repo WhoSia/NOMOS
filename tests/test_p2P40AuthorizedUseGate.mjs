@@ -28,7 +28,7 @@ const postReceipt = run({ receipt });
 assert.equal(postReceipt.status, 'separate-decisions');
 assert.deepEqual(postReceipt.comparison.correctedUseGate, {
   correctionDate: 'before', receipt: 'before', withdrawnAncestorCited: true,
-  status: 'post-receipt-citation',
+  usePermission: 'unobserved', status: 'post-receipt-citation',
 });
 assert.deepEqual(postReceipt.comparison.afterProvenance['new-basis'], {
   withdrawnSources: ['retracted'], unresolvedSources: [],
@@ -38,24 +38,24 @@ assert.deepEqual(postReceipt.comparison.afterProvenance['new-basis'], {
 const unobserved = run();
 assert.deepEqual(unobserved.comparison.correctedUseGate, {
   correctionDate: 'before', receipt: 'unobserved', withdrawnAncestorCited: true,
-  status: 'receipt-unestablished',
+  usePermission: null, status: 'receipt-unestablished',
 });
 assert.deepEqual(unobserved.comparison.afterProvenance['new-basis'].withdrawnSources, ['retracted']);
 
 // 3-4. Receipt on the decision date or after it does not establish prior receipt.
 assert.deepEqual(run({ receipt: { ...receipt, date: '2025-03-01' } }).comparison.correctedUseGate, {
   correctionDate: 'before', receipt: 'same-day', withdrawnAncestorCited: true,
-  status: 'receipt-unestablished',
+  usePermission: null, status: 'receipt-unestablished',
 });
 assert.deepEqual(run({ receipt: { ...receipt, date: '2025-03-05' } }).comparison.correctedUseGate, {
   correctionDate: 'before', receipt: 'after', withdrawnAncestorCited: true,
-  status: 'receipt-unestablished',
+  usePermission: null, status: 'receipt-unestablished',
 });
 
 // 5. A receipt of another version is not receipt of the corrected version.
 assert.deepEqual(run({ receipt: { ...receipt, version: 'v1' } }).comparison.correctedUseGate, {
   correctionDate: 'before', receipt: 'version-mismatch', withdrawnAncestorCited: true,
-  status: 'receipt-unestablished',
+  usePermission: null, status: 'receipt-unestablished',
 });
 
 // 6. Independent grounds: no withdrawn ancestor is cited, with or without a receipt.
@@ -74,13 +74,13 @@ const late = run({ correction: { ...correction, date: '2025-04-01' } });
 assert.equal(late.comparison.afterProvenance, null);
 assert.deepEqual(late.comparison.correctedUseGate, {
   correctionDate: 'after', receipt: 'unobserved', withdrawnAncestorCited: null,
-  status: 'correction-after-decision',
+  usePermission: null, status: 'correction-after-decision',
 });
 const sameDay = run({ correction: { ...correction, date: '2025-03-01' } });
 assert.equal(sameDay.comparison.afterProvenance, null);
 assert.deepEqual(sameDay.comparison.correctedUseGate, {
   correctionDate: 'same-day', receipt: 'unobserved', withdrawnAncestorCited: null,
-  status: 'correction-order-unresolved',
+  usePermission: null, status: 'correction-order-unresolved',
 });
 
 // 9. A receipt of the corrected version cannot predate the correction act.
