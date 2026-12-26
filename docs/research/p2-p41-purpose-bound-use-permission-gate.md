@@ -79,6 +79,20 @@ These are structure checks of already-held records, not new observations. No obs
 
 For every held anchor the missing bridge is the same as under P2-P40, and the purpose of any later use is not coded because no later decision by the same authority on the same question is held. The doctrinal anchors (FRE 609(c), California Penal Code 11105(p), 1203.425) state recipient- and purpose-specific authority in general terms; they do not supply a permission record tied to a particular retained source, recipient and decision.
 
+## Result — 2026-12-26
+
+The gate is implemented in the [P2-P24 reason-transition checker](../../tools/p2P24ReasonTransition.mjs) and reached through the unchanged [P2-P31 decision-record entry point](../../tools/p2P31DecisionRecordPair.mjs). `correctedUseGate` now carries `usePermission`, and the post-receipt branch reports `permitted-use-recorded` only when the recorded permission is in force before the decision, matches the decision's `statedPurpose`, and covers every cited withdrawn source. [Synthetic controls](../../tests/test_p2P41UsePermissionGate.mjs) cover the twelve pre-registered cases above; all twelve returned the fixed outcome and no refuting result appeared. The P2-P24, P2-P31 and P2-P40 regression expectations were extended with the new `usePermission` field; their fixed statuses are unchanged, and without a permission record the P2-P40 controls still report `post-receipt-citation` with `usePermission: 'unobserved'`.
+
+The workflow's explicit `node tests/...` list still omits the P2-P39, P2-P40 and P2-P41 files, and the connected GitHub credential cannot push workflow edits. The CI-listed [P2-P32 entry point](../../tests/test_p2P32DecisionAuthority.mjs) now imports and runs those three files, following the existing 0.878→0.879→0.880 import-chain pattern, so the new controls execute inside CI without a workflow change. A workflow patch that lists the three files as their own steps stays pending.
+
+### Recorded limits
+
+- `permitted-use-recorded` reports a recorded permission, not a legal holding: whether the cited authority vests in the deciding actor, how its scope reads and whether the use was lawful remain provenance- and law-review duties.
+- `effectiveFrom` is a reader-coded start date of the permission, not proof that the authority existed or applied to the cited source on that date.
+- `sources` names retained source identifiers; the gate does not distinguish use of the historical retained record from use of a corrected version of it beyond that identifier.
+- A single `statedPurpose` is coded per decision; multi-purpose decisions are separate runs.
+- No held case enters the gate (see the anchors above); the permission layer has not been applied to any real receiving decision.
+
 ## Next bridge
 
 A held case would need all of the following in one dossier: a dated correction naming the corrected version and withdrawn sources; an authenticated recipient record of that version before the decision; a distinct later decision by the same deciding authority on the same question with stated reasons; and the decision's stated purpose against any recorded permission. Until then the gate stays synthetic, and the P0 rows of the [missing-evidence register](p2-p37-missing-evidence-register.md) remain the acquisition targets.
