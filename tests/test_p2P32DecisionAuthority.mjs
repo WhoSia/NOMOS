@@ -5,6 +5,8 @@ import './test_p2P40AuthorizedUseGate.mjs';
 import './test_p2P41UsePermissionGate.mjs';
 // Standing origin-drift guard (docs/origin-drift-gate.md) has no ci.yml step either.
 import './test_originDriftGate.mjs';
+// NQ-1 return gate (docs/research/p2-p42-nq1-act-to-person-warrant-gate.md) has no ci.yml step.
+import './test_nq1ActToPersonWarrantGate.mjs';
 import assert from 'node:assert/strict';
 import { auditDecisionRecordPair } from '../tools/p2P31DecisionRecordPair.mjs';
 
