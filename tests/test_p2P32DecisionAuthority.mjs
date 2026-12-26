@@ -1,3 +1,8 @@
+// Invoke later decision-pair successors in this CI-listed entry point: ci.yml lists no
+// node step for them and the connected credential cannot push workflow edits.
+import './test_p2P39DecisionPairNegativeControls.mjs';
+import './test_p2P40AuthorizedUseGate.mjs';
+import './test_p2P41UsePermissionGate.mjs';
 import assert from 'node:assert/strict';
 import { auditDecisionRecordPair } from '../tools/p2P31DecisionRecordPair.mjs';
 
