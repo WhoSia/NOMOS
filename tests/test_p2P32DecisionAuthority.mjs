@@ -7,6 +7,8 @@ import './test_p2P41UsePermissionGate.mjs';
 import './test_originDriftGate.mjs';
 // NQ-1 return gate (docs/research/p2-p42-nq1-act-to-person-warrant-gate.md) has no ci.yml step.
 import './test_nq1ActToPersonWarrantGate.mjs';
+// P2-P43 cross-event ground source boundary (docs/research/p2-p43-warrant-ground-source-boundary.md) has no ci.yml step.
+import './test_p2P43WarrantGroundProvenance.mjs';
 import assert from 'node:assert/strict';
 import { auditDecisionRecordPair } from '../tools/p2P31DecisionRecordPair.mjs';
 
