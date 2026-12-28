@@ -82,3 +82,33 @@ This reuses the P2-P42 structure coding of passages the repository has already r
 - `warrant`: none recorded.
 
 Fixed expectation: `normAsserted: true`, `warrant: 'norm-asserted'`, `groundEvents: null`, `independentEvents: null`, `groundSource: null`, `status: 'person-wide-unwarranted'`. The source boundary is not reached: with no warrant recorded there is no cross-event ground to source, and the P2-P43 reading leaves the P2-P42 trial reading unchanged. The gate does not decide whether the prosecution's premise was itself just, whether mourning duties bind, or what the jurors concluded.
+
+## Result — 2026-12-29
+
+The gate is implemented in [tools/p2P43WarrantGroundProvenance.mjs](../../tools/p2P43WarrantGroundProvenance.mjs) and its [synthetic controls](../../tests/test_p2P43WarrantGroundProvenance.mjs) cover the twelve pre-registered cases above; all twelve returned the fixed outcome on the first run and no refuting result appeared. The *L'Étranger* anchor returned `normAsserted: true`, `warrant: 'norm-asserted'`, `groundEvents: null`, `independentEvents: null`, `groundSource: null`, `status: 'person-wide-unwarranted'`, as fixed before the run.
+
+The gate has no `ci.yml` step and the workflow stays unchanged. The CI-listed [P2-P32 decision-authority entry point](../../tests/test_p2P32DecisionAuthority.mjs) now imports the P2-P43 test file alongside the P2-P42 file. Full local run: 64/64 Node test files pass (63 existing plus this one) and `PYTHONPATH=src python -m unittest discover -s tests` ran 129 tests OK.
+
+CLI run on two synthetic records that differ only in the `work` ground's `source` (both would read `person-wide-warrant-recorded` under P2-P42 alone):
+
+```text
+warrant ground source gate · self-supplied record
+status: person-wide-self-supplied-grounds
+warrant: observed
+norm asserted: false
+ground events: 2
+independent events: 0
+ground source: self-supplied
+```
+
+```text
+warrant ground source gate · independent record
+status: person-wide-warrant-recorded
+warrant: observed
+norm asserted: false
+ground events: 2
+independent events: 1
+ground source: independent
+```
+
+The source field is the only new input, and it is reader-coded. That the named source is real, competent, independent in fact or sufficient stays open, and the research head does not advance beyond NOMOS-0.885.
