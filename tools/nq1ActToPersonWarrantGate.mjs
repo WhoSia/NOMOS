@@ -11,7 +11,9 @@ function requireText(value, label) {
   if (typeof value !== 'string' || !value.trim()) {
     throw new TypeError(`Expected a nonempty ${label}`);
   }
-  return value;
+  // Identifiers are compared trimmed, so a padded copy of a setting or predicate
+  // does not read as a distinct identifier (P2-P43 whitespace control, 2026-12-30).
+  return value.trim();
 }
 
 function requireObject(value, label) {
@@ -74,14 +76,14 @@ function parseRecord(record) {
   const act = requireObject(input.act, 'act');
   const judgment = requireObject(input.actJudgment, 'act judgment');
   requireText(act.locator, 'act locator');
-  requireText(act.setting, 'act setting');
+  const setting = requireText(act.setting, 'act setting');
   requireText(act.conduct, 'act conduct');
   requireText(judgment.locator, 'act judgment locator');
   requireText(judgment.predicate, 'act judgment predicate');
   const norm = readNorm(input.norm ?? null);
   const personClaim = readClaim(input.personClaim ?? null);
   const warrant = readWarrant(input.warrant ?? null, personClaim !== null);
-  return { act, norm, personClaim, warrant };
+  return { act: { setting }, norm, personClaim, warrant };
 }
 
 // The warrant state given a claim: no warrant, a supplied norm, a warrant that does not
