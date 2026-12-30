@@ -111,6 +111,37 @@ assert.deepEqual(gate({ personClaim, norm, warrant }), {
   normAsserted: true, warrant: 'observed', groundEvents: 2, status: 'person-wide-warrant-recorded',
 });
 
+// 13. Whitespace boundary control: padded copies of an identifier are trimmed before
+// comparison, so a padded same-setting event stays inside the setting and padded copies
+// of one event count once.
+assert.deepEqual(gate({
+  act: { ...act, setting: '  wake\t' },
+  personClaim: { ...personClaim, predicate: ' a person without human feeling ' },
+  warrant: {
+    ...warrant,
+    predicate: 'a person without human feeling ',
+    grounds: [{ event: ' wake ', locator: 'synthetic act record p1' }],
+  },
+}), {
+  normAsserted: false, warrant: 'same-setting-only', groundEvents: 1, status: 'person-wide-unwarranted',
+});
+assert.deepEqual(gate({
+  personClaim,
+  warrant: {
+    ...warrant,
+    predicate: '  a person without human feeling  ',
+    grounds: [
+      { event: 'wake ', locator: 'synthetic act record p1' },
+      { event: ' work ', locator: 'synthetic office record p7' },
+      { event: 'work', locator: 'synthetic office record p8' },
+    ],
+  },
+}), {
+  normAsserted: false, warrant: 'observed', groundEvents: 2, status: 'person-wide-warrant-recorded',
+});
+assert.throws(() => gate({ personClaim: { ...personClaim, predicate: '   ' } }), TypeError);
+assert.throws(() => gate({ personClaim, warrant: { ...warrant, grounds: [{ event: ' \t ', locator: 'x' }] } }), TypeError);
+
 // Literary anchor: the L'Étranger trial as already read (P2-P24 origin check; 0.867),
 // coded as a structure check, not a new reading and not a transcript of jurors' reasons.
 const strangerTrial = {
@@ -138,4 +169,4 @@ assert.deepEqual(assessActToPersonWarrant(strangerTrial), {
   normAsserted: true, warrant: 'norm-asserted', groundEvents: null, status: 'person-wide-unwarranted',
 });
 
-console.log('NQ-1: act-to-person warrant gate controls passed (12 synthetic controls + literary anchor)');
+console.log('NQ-1: act-to-person warrant gate controls passed (12 synthetic controls + whitespace control + literary anchor)');
