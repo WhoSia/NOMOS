@@ -30,6 +30,7 @@ Whenever a result would require collapsing heterogeneous questions into one numb
 
 ```bash
 PYTHONPATH=src python -m nomos examples/shared_success.json
+PYTHONPATH=src python -m nomos examples/derived_record_valid.json --trace r1
 PYTHONPATH=src python -m nomos examples/review_topology_calibration.json --calibrate-review
 PYTHONPATH=src python -m nomos examples/router_contestable.json --audit-router
 PYTHONPATH=src python -m nomos examples/routing_learning_self_sealing.json --audit-routing-learning
@@ -47,6 +48,7 @@ PYTHONPATH=src python -m nomos examples/interim_protection_safe.json --audit-int
 PYTHONPATH=src python -m nomos examples/restitution_safe.json --audit-restitution
 PYTHONPATH=src python -m nomos examples/successor_duties_safe.json --audit-successor-duties
 PYTHONPATH=src python -m nomos examples/joint_repair_safe.json --audit-joint-repair
+PYTHONPATH=src python -m nomos examples/systemic_reopening_safe.json --audit-systemic-reopening
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
