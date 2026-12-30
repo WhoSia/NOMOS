@@ -63,13 +63,29 @@ The three decision-pair files also run when `node tests/test_p2P32DecisionAuthor
 
 ## Current executable surfaces
 
-- Case Graph
-- Review Topology
-- Router Authority
-- Routing Learning
-- Feedback Support Restoration
-- Review Divergence
-- Divergence Replication
+Python audits (`PYTHONPATH=src python -m nomos <example> <flag>`):
+
+- Case Graph (default `audit_case`)
+- Derived-record lineage (`--trace <record_id>`)
+- Review Topology (`--calibrate-review`)
+- Router Authority (`--audit-router`)
+- Routing Learning (`--audit-routing-learning`)
+- Feedback Support Restoration (`--plan-feedback-restoration`)
+- Review Divergence (`--audit-review-divergence`)
+- Divergence Replication (`--audit-divergence-replication`)
+- Record Portability (`--audit-record-portability`)
+- Correction Propagation (`--audit-correction-propagation`)
+- Correction Concurrency (`--audit-correction-concurrency`)
+- Correction Compaction (`--audit-correction-compaction`)
+- Historical Reopening (`--audit-historical-reopening`)
+- Recall Triage (`--audit-recall-triage`)
+- Interim Protection (`--audit-interim-protection`)
+- Restitution (`--audit-restitution`)
+- Successor Duties (`--audit-successor-duties`)
+- Joint Repair (`--audit-joint-repair`)
+- Systemic Reopening (`--audit-systemic-reopening`)
+
+Node synthetic gates run from the list above and from the CI-listed `tests/test_p2P32DecisionAuthority.mjs` entry point.
 
 ## Current version
 
