@@ -125,3 +125,5 @@ The pre-registered boundary validation rejects a blank identifier, but the first
 4. A whitespace-only identifier is still rejected with `TypeError` in both gates.
 
 Refuting result: a padded identifier that still reads as a distinct identifier (a padded self-supplied source counted independent, a padded same-setting event counted cross-event, a padded predicate read as a predicate mismatch), or a blank identifier accepted.
+
+Result — 2026-12-30: all four controls returned the fixed readings on the first run and no refuting result appeared; whitespace-only identifiers still raise `TypeError`. The trim is implemented in `requireText` in both [the P2-P42 gate](../../tools/nq1ActToPersonWarrantGate.mjs) and [this gate](../../tools/p2P43WarrantGroundProvenance.mjs). Full local run after the change: 64/64 Node test files pass and `PYTHONPATH=src python -m unittest discover -s tests` ran 129 tests OK.
