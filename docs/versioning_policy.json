@@ -1,0 +1,79 @@
+{
+  "schema": "nomos.versioning_contract/v1",
+  "version": "NOMOS-0.886",
+  "updated": "2026-12-31",
+  "official_name": "NOMOS-0.886 — Event Boundary Invariance & the Five-Layer Attribution Interface: Occurrence Identity, Sub-Scene Segmentation, Source Provenance & the Primitive Question of When a Split Scene Counts as a Second Situation",
+  "numbering": {
+    "scheme": "NOMOS-0.XXX",
+    "step": 0.001,
+    "kernel_version_separate": true
+  },
+  "anti_stagnation": {
+    "promote_in_same_session": true,
+    "max_rounds_after_gate_met": 0,
+    "rule": "When a promotion trigger is met, promote in the same working session; never hold the research head at the old number once the gate is met."
+  },
+  "triggers": [
+    { "id": "T1", "kind": "verified_counterexample", "evidence": "failing-then-fixed regression test with the pre-fix failure recorded" },
+    { "id": "T2", "kind": "architectural_layer", "evidence": "named layer or typed interface with regression tests and earlier tests green" },
+    { "id": "T3", "kind": "verified_result", "evidence": "pre-registered gate, strong-rival test or source audit returning its fixed outcome" },
+    { "id": "T4", "kind": "correction", "evidence": "errata note with a test or source check" }
+  ],
+  "non_triggers": ["refactor_only", "docs_typo", "rerun_unchanged_claim", "unimplemented_proposal"],
+  "checklist": [
+    { "step": 1, "id": "current_md", "required": true },
+    { "step": 2, "id": "spec", "required": true },
+    { "step": 3, "id": "version_file", "required": true },
+    { "step": 4, "id": "readme", "required": true },
+    { "step": 5, "id": "verify", "required": true },
+    { "step": 6, "id": "tests", "required": true },
+    { "step": 7, "id": "policy_roadmap", "required": true },
+    { "step": 8, "id": "git_commits_and_tag", "required": true },
+    { "step": 9, "id": "notion_sync_readback", "required": true },
+    { "step": 10, "id": "clean_tree", "required": true }
+  ],
+  "roadmap": [
+    {
+      "version": "NOMOS-0.886",
+      "name": "Event Boundary Invariance & the Five-Layer Attribution Interface",
+      "status": "promoted",
+      "promoted_on": "2026-12-31",
+      "gate": "P2-P44",
+      "spec": "spec/event-boundary-invariance-886.md",
+      "test": "tests/test_p2P44EventBoundaryInvariance.mjs"
+    },
+    {
+      "version": "NOMOS-0.887",
+      "name": "Segmentation Invariance Enforcement & Adversarial Boundary Suite",
+      "status": "next",
+      "pass_criteria": [
+        "exhaustive refinement/coarsening grid over small boundary records preserves the P2-P43 reading",
+        "adversarial label attacks stay invariant or raise TypeError at the boundary",
+        "scene-label-fallback boundary cannot read person-wide-warrant-recorded on an unrecorded second scene label (fail-closed HOLD)",
+        "new regression test file, full Node and Python suites green, tag v0.887"
+      ]
+    },
+    {
+      "version": "NOMOS-0.888",
+      "name": "Boundary-Setter Authority & Institutional Segmentation Coupling",
+      "status": "planned",
+      "pass_criteria": [
+        "boundarySetter and boundaryChallengeRoute added to the Layer 2 record contract",
+        "pre-registered synthetic control marks boundary-authority-unrecorded when provenance is absent",
+        "boundary reclassification by an authority is an authority decision, not new observation",
+        "spec, test, full suites green, tag v0.888"
+      ]
+    },
+    {
+      "version": "NOMOS-0.889",
+      "name": "Cross-Episode Independence & Occurrence-Identity Provenance",
+      "status": "planned",
+      "pass_criteria": [
+        "source-dependency-aware independence counts repeated scenes from one source once",
+        "occurrence-identity attestation fields recorded and validated",
+        "adversarial controls: same-source double counting, circular attestation, occurrence renaming",
+        "negative result recorded and stop rather than claim inflation, tag v0.889"
+      ]
+    }
+  ]
+}
