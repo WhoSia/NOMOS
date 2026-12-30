@@ -11,7 +11,8 @@ function requireText(value, label) {
   if (typeof value !== 'string' || !value.trim()) {
     throw new TypeError(`Expected a nonempty ${label}`);
   }
-  return value;
+  // Identifiers are compared trimmed (P2-P43 whitespace control, 2026-12-30).
+  return value.trim();
 }
 
 export function assessWarrantGroundProvenance(record) {
@@ -20,9 +21,10 @@ export function assessWarrantGroundProvenance(record) {
   const claimant = requireText(record.claimant, 'claimant');
   const warrant = record.warrant ?? null;
   const grounds = warrant === null ? [] : warrant.grounds;
-  for (const ground of grounds) {
-    requireText(ground.source, 'ground source');
-  }
+  const readGrounds = grounds.map(ground => ({
+    event: requireText(ground.event, 'ground event'),
+    source: requireText(ground.source, 'ground source'),
+  }));
   if (base.warrant !== 'observed') {
     return {
       normAsserted: base.normAsserted,
@@ -33,9 +35,9 @@ export function assessWarrantGroundProvenance(record) {
       status: base.status,
     };
   }
-  const setting = record.act.setting;
+  const setting = requireText(record.act.setting, 'act setting');
   const independent = new Set();
-  for (const ground of grounds) {
+  for (const ground of readGrounds) {
     if (ground.event !== setting && ground.source !== claimant) {
       independent.add(ground.event);
     }
