@@ -9,6 +9,8 @@ import './test_originDriftGate.mjs';
 import './test_nq1ActToPersonWarrantGate.mjs';
 // P2-P43 cross-event ground source boundary (docs/research/p2-p43-warrant-ground-source-boundary.md) has no ci.yml step.
 import './test_p2P43WarrantGroundProvenance.mjs';
+// P2-P44 event-boundary invariance and five-layer interface (docs/research/p2-p44-event-boundary-invariance.md) have no ci.yml step.
+import './test_p2P44EventBoundaryInvariance.mjs';
 import assert from 'node:assert/strict';
 import { auditDecisionRecordPair } from '../tools/p2P31DecisionRecordPair.mjs';
 
