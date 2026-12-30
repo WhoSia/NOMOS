@@ -117,7 +117,6 @@ assert.throws(() => gate({ claimant: undefined }), TypeError); // no claimant
 assert.throws(() => gate({ personClaim, warrant, claimant: undefined }), TypeError);
 assert.throws(() => gate({ claimant: '', personClaim }), TypeError);
 assert.throws(() => gate({ claimant: 7, personClaim }), TypeError);
-assert.throws(() => gate({ claimant: undefined }), TypeError);
 assert.throws(() => gate({
   personClaim,
   warrant: { ...warrant, grounds: [{ ...ground('work', 'employer record'), source: ' ' }] },
@@ -146,6 +145,35 @@ assert.deepEqual(gate({
   normAsserted: true, warrant: 'observed', groundEvents: 2,
   independentEvents: 0, groundSource: 'self-supplied', status: 'person-wide-self-supplied-grounds',
 });
+
+// 13. Whitespace boundary control: padded claimant, source, setting and event identifiers
+// are trimmed before comparison, so padding cannot turn a self-supplied ground into an
+// independent one or a same-setting event into a cross-event one.
+assert.deepEqual(gate({
+  claimant: '  prosecution ',
+  personClaim,
+  warrant: {
+    ...warrant,
+    grounds: [ground('wake', 'hearing witness'), ground(' work ', 'prosecution ')],
+  },
+}), {
+  normAsserted: false, warrant: 'observed', groundEvents: 2,
+  independentEvents: 0, groundSource: 'self-supplied', status: 'person-wide-self-supplied-grounds',
+});
+assert.deepEqual(gate({
+  claimant: 'prosecution ',
+  act: { ...act, setting: ' wake ' },
+  personClaim,
+  warrant: {
+    ...warrant,
+    grounds: [ground(' wake ', 'prosecution'), ground('work', ' employer record ')],
+  },
+}), {
+  normAsserted: false, warrant: 'observed', groundEvents: 2,
+  independentEvents: 1, groundSource: 'independent', status: 'person-wide-warrant-recorded',
+});
+assert.throws(() => gate({ claimant: '  ', personClaim }), TypeError);
+assert.throws(() => gate({ personClaim, warrant: { ...warrant, grounds: [{ event: 'work', locator: 'x', source: '\t' }] } }), TypeError);
 
 // Literary anchor: the L'Étranger trial as already read (P2-P24 origin check; 0.867; P2-P42),
 // coded as a structure check, not a new reading and not a transcript of jurors' reasons.
@@ -176,4 +204,4 @@ assert.deepEqual(assessWarrantGroundProvenance(strangerTrial), {
   independentEvents: null, groundSource: null, status: 'person-wide-unwarranted',
 });
 
-console.log('P2-P43: warrant ground source boundary controls passed (12 synthetic controls + literary anchor)');
+console.log('P2-P43: warrant ground source boundary controls passed (12 synthetic controls + whitespace control + literary anchor)');
