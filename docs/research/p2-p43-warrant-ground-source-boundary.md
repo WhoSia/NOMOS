@@ -19,7 +19,7 @@ The gate is deterministic and offline; it reads one reader-coded record and call
 - record-level `claimant` — the party asserting the person-wide claim (nonempty string, reader-coded);
 - each `warrant.grounds` item gains `source` — the authority or actor that supplied the observation record (nonempty string, reader-coded).
 
-A ground is **cross-event** when its `event` differs from `act.setting`. A cross-event ground is **independent** when its `source` differs from `claimant`. That is a string comparison — a bookkeeping rule, not a finding of factual independence. Same-setting grounds are never counted as carrying the person-wide claim, even when their `source` differs from the claimant.
+A ground is **cross-event** when its `event` differs from `act.setting`. A cross-event ground is **independent** when its `source` differs from `claimant`. That is a string comparison on the trimmed identifier — a bookkeeping rule, not a finding of factual independence. Same-setting grounds are never counted as carrying the person-wide claim, even when their `source` differs from the claimant.
 
 The gate reports the P2-P42 fields and two more:
 
@@ -112,3 +112,16 @@ ground source: independent
 ```
 
 The source field is the only new input, and it is reader-coded. That the named source is real, competent, independent in fact or sufficient stays open, and the research head does not advance beyond NOMOS-0.885.
+
+## Boundary-hardening addendum — 2026-12-30
+
+### Whitespace-padded identifiers (pre-registered before the correction)
+
+The pre-registered boundary validation rejects a blank identifier, but the first implementation returned a padded string unchanged. `claimant: 'prosecution'` beside a ground with `source: 'prosecution '` therefore read as an independent source, and `setting: 'wake'` beside `event: 'wake '` read as a cross-event ground. The fixed expectation is that leading and trailing whitespace is trimmed from every reader-coded identifier in the P2-P42 gate and in this gate before it is compared, so a padded copy of an identifier reads the same as the unpadded copy:
+
+1. `claimant: '  prosecution '` with `grounds` of `wake` sourced by `hearing witness` and ` work ` sourced by `prosecution ` → `warrant: 'observed'`, `groundEvents: 2`, `independentEvents: 0`, `groundSource: 'self-supplied'`, `status: 'person-wide-self-supplied-grounds'`.
+2. `act.setting: ' wake '` with grounds ` wake ` sourced by `prosecution` and `work` sourced by ` employer record ` → `warrant: 'observed'`, `groundEvents: 2`, `independentEvents: 1`, `groundSource: 'independent'`, `status: 'person-wide-warrant-recorded'`.
+3. In the P2-P42 gate, `act.setting: '  wake\t'` with a `person-wide` warrant whose predicate is padded and whose only ground names ` wake ` → `warrant: 'same-setting-only'`, `groundEvents: 1`, `status: 'person-wide-unwarranted'`; padded `work` grounds still collapse to one distinct event (`groundEvents: 2` with `wake`, `work`, `work`).
+4. A whitespace-only identifier is still rejected with `TypeError` in both gates.
+
+Refuting result: a padded identifier that still reads as a distinct identifier (a padded self-supplied source counted independent, a padded same-setting event counted cross-event, a padded predicate read as a predicate mismatch), or a blank identifier accepted.
