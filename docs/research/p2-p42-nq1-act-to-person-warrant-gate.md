@@ -107,3 +107,7 @@ WATCH: P2-P40..P2-P41 (2 of 3 consecutive localized steps in record-afterlife); 
 ```
 
 The origin return of P2-P42 is recorded and the record-afterlife run stops at P2-P41, but the `status` field stays `WATCH`: the gate keeps every window of two or more consecutive localized steps in the head, and the P2-P40..P2-P41 watch window is still listed before the reset. `status` is therefore a statement about the whole head, not about the last step alone, and adding one origin-returning gate does not flip it to `CLEAR`. The commit-history mode likewise still reports the historical eight-commit `record-afterlife` window because it stays inside the queried range; the new commits are recorded there as origin returns, not as localized steps. A `WATCH` that is followed by an origin return is the gate doing its job: it shows where the local run was and that the head came back.
+
+## NOMOS-0.886 addendum — Layer 2 occurrence identity (2026-12-31)
+
+`act` and each `warrant.grounds` item accept an optional nonblank `occurrence` identifier naming the underlying occurrence (see [P2-P44](p2-p44-event-boundary-invariance.md)). The cross-event decision compares the ground's resolved occurrence (its `occurrence` when recorded, otherwise its `event` label) with the act's resolved occurrence (`act.occurrence`, otherwise `act.setting`), and `groundEvents` counts distinct resolved occurrences. Records without `occurrence` keep the original label-only reading. A blank or non-string `occurrence` raises `TypeError`.
