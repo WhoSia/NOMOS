@@ -24,10 +24,12 @@ NOMOS began with the 71-page report "특이점의 형이상학: 뫼르소, 규�
 
 ## Scope and upkeep (owner, 2026-12-25)
 
+- Versioning is binding: `docs/VERSIONING_POLICY.md` (machine-readable `docs/versioning_policy.json`). When any promotion trigger is met — a verified counterexample with a failing-then-fixed test, a new architectural layer or typed interface, a verified research result, or a correction — promote the research head (`NOMOS-0.XXX`) in the same session: official name, `spec/<slug>-<XXX>.md`, `VERSION`, `research/current.md`, `README.md`, `VERIFY.md`, tests, roadmap, micro-commits on `main`, tag `v0.XXX`, Notion sync. Never hold the head at the old number once a gate is met.
 - After each commit run `git log -1 --format='%an <%ae> | %cn <%ce>%n%B'` and check identity and trailers. Fetch before pushing, push fast-forward only, and never rewrite history without the owner's approval.
 - `README.md` holds the current state only. Replace the status text instead of stacking dated entries on top; history lives in Git, Drive and Notion.
 - Extend an existing experiment or document before adding one. Actively work at most three lines at once; park one with a one-line reason before opening another.
 - Before a run meant to confirm something, commit the question, the method and the result that would refute it. Report failed and negative runs next to successful ones.
+- A promotion names the next gate in the roadmap table (`docs/VERSIONING_POLICY.md` §5) before the session ends.
 - Handing work to another model: in the lab's Notion page, newest at the bottom, write sender, receiver, time, base commit and numbered requests. Re-read the page and fetch before saying what the other side did or did not do.
 
 ## Knowledge inbox
