@@ -127,3 +127,11 @@ The pre-registered boundary validation rejects a blank identifier, but the first
 Refuting result: a padded identifier that still reads as a distinct identifier (a padded self-supplied source counted independent, a padded same-setting event counted cross-event, a padded predicate read as a predicate mismatch), or a blank identifier accepted.
 
 Result — 2026-12-30: all four controls returned the fixed readings on the first run and no refuting result appeared; whitespace-only identifiers still raise `TypeError`. The trim is implemented in `requireText` in both [the P2-P42 gate](../../tools/nq1ActToPersonWarrantGate.mjs) and [this gate](../../tools/p2P43WarrantGroundProvenance.mjs). Full local run after the change: 64/64 Node test files pass and `PYTHONPATH=src python -m unittest discover -s tests` ran 129 tests OK.
+
+## Cross-lab note links (knowledge_query --lab NOMOS, 2026-12-30)
+
+`node tools/knowledge_query.mjs --lab NOMOS` returned 16 NOMOS-tagged study notes (7 within the 800-token cap) and `--ledger` carried no NOMOS row. These notes are pointers, not authority (AGENTS.md claim boundary). The ones closest to this gate's boundary:
+
+- Saltzer & Schroeder (1975), *The Protection of Information in Computer Systems* (note `442ef561-cf92-8183-a1de-ed1f8663a755`) — the note records its link to the NOMOS P2-P40/P2-P41 authorize/prescript structure and purpose-bound use permission; the same least-privilege reading bounds a reader-coded `source`, which is not verified as independent.
+- Anderson (2001), *Why Information Security is Hard — An Economic Perspective* (note `442ef561-cf92-8176-ac72-e4d600e161c1`) — the note records NOMOS authority-responsibility allocation; its incentive reading is why `groundSource: 'independent'` stays a string comparison, not a finding about stakes or independence in fact.
+- Baggio et al. (2016), *Explaining Success and Failure in the Commons: The Configural Nature of Ostrom's Institutional Design Principles* (note `442ef561-cf92-8189-bae6-f9770fbdf5a6`) — the note records Ostrom's design principles as configural ("no panacea"); one independent cross-event event is a recorded boundary, not a sufficient condition for a person-wide claim.
