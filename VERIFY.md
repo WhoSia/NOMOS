@@ -57,9 +57,10 @@ node tests/test_p2P41UsePermissionGate.mjs
 node tests/test_originDriftGate.mjs
 node tests/test_nq1ActToPersonWarrantGate.mjs
 node tests/test_p2P43WarrantGroundProvenance.mjs
+node tests/test_p2P44EventBoundaryInvariance.mjs
 ```
 
-The three decision-pair files also run when `node tests/test_p2P32DecisionAuthority.mjs` (a listed CI step) is executed, and that entry point now imports the origin-drift gate, the NQ-1 act-to-person warrant gate and the P2-P43 warrant ground source boundary gate as well. These are model-relative only. The 0.865 readback-root rule has not been independently certified against real institutions, and the P2-P39/P2-P40/P2-P41 decision-pair controls are synthetic: no held case establishes receipt of a corrected version, or a recorded use permission, before a later decision. The P2-P42 literary anchor is a structure coding of already-read passages, not a new reading or a transcript of jurors' reasons. The P2-P43 source boundary gate compares reader-coded `claimant` and ground `source` strings only: a named source is not verified as independent in fact, and a self-supplied ground is not a finding of falsity. The origin-drift gate reads direction only (see `docs/origin-drift-gate.md`); a `WATCH` or `LOCALIZATION-DRIFT` is not a research verdict. See `research/current.md` for current research state.
+The three decision-pair files also run when `node tests/test_p2P32DecisionAuthority.mjs` (a listed CI step) is executed, and that entry point now imports the origin-drift gate, the NQ-1 act-to-person warrant gate, the P2-P43 warrant ground source boundary gate and the P2-P44 event-boundary invariance gate as well. These are model-relative only. The 0.865 readback-root rule has not been independently certified against real institutions, and the P2-P39/P2-P40/P2-P41 decision-pair controls are synthetic: no held case establishes receipt of a corrected version, or a recorded use permission, before a later decision. The P2-P42 literary anchor is a structure coding of already-read passages, not a new reading or a transcript of jurors' reasons. The P2-P43 source boundary gate compares reader-coded `claimant` and ground `source` strings only: a named source is not verified as independent in fact, and a self-supplied ground is not a finding of falsity. The P2-P44 occurrence identity (`act.occurrence`, `warrant.grounds[].occurrence`) is reader-coded too: a recorded occurrence is not verified as real, a sub-scene boundary is not certified correct, and the five-layer interface reports layer 5 as `not-evaluated-downstream`. The origin-drift gate reads direction only (see `docs/origin-drift-gate.md`); a `WATCH` or `LOCALIZATION-DRIFT` is not a research verdict. See `research/current.md` for current research state.
 
 ## Current executable surfaces
 
@@ -89,9 +90,9 @@ Node synthetic gates run from the list above and from the CI-listed `tests/test_
 
 ## Current version
 
-**v0.8.0**
+**NOMOS-0.886** (research head; executable kernel `pyproject.toml` version 0.18.0). See [docs/VERSIONING_POLICY.md](docs/VERSIONING_POLICY.md) for the promotion contract and [research/current.md](research/current.md) for the current research gate.
 
-The version marker above describes the historical executable checkpoint at 0.865. See the [current research head](research/current.md) for later research and its verification status.
+The v0.8.0 marker describes the historical executable checkpoint at 0.865.
 
 See:
 - `README.md`
