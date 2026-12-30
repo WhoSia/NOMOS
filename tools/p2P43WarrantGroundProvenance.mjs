@@ -21,10 +21,17 @@ export function assessWarrantGroundProvenance(record) {
   const claimant = requireText(record.claimant, 'claimant');
   const warrant = record.warrant ?? null;
   const grounds = warrant === null ? [] : warrant.grounds;
-  const readGrounds = grounds.map(ground => ({
-    event: requireText(ground.event, 'ground event'),
-    source: requireText(ground.source, 'ground source'),
-  }));
+  // Layer 2 boundary identity (NOMOS-0.886): a ground belongs to its recorded occurrence
+  // group when supplied, otherwise to its own scene label.
+  const readGrounds = grounds.map(ground => {
+    const event = requireText(ground.event, 'ground event');
+    return {
+      event,
+      occurrence: ground.occurrence === undefined
+        ? event : requireText(ground.occurrence, 'ground occurrence'),
+      source: requireText(ground.source, 'ground source'),
+    };
+  });
   if (base.warrant !== 'observed') {
     return {
       normAsserted: base.normAsserted,
@@ -36,10 +43,12 @@ export function assessWarrantGroundProvenance(record) {
     };
   }
   const setting = requireText(record.act.setting, 'act setting');
+  const actOccurrence = record.act.occurrence === undefined
+    ? setting : requireText(record.act.occurrence, 'act occurrence');
   const independent = new Set();
   for (const ground of readGrounds) {
-    if (ground.event !== setting && ground.source !== claimant) {
-      independent.add(ground.event);
+    if (ground.occurrence !== actOccurrence && ground.source !== claimant) {
+      independent.add(ground.occurrence);
     }
   }
   const independentEvents = independent.size;

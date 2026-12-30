@@ -42,17 +42,23 @@ function readClaim(claim) {
   };
 }
 
+// Layer 2 boundary identity (NOMOS-0.886): a ground's cross-event status is decided by
+// its recorded occurrence group when supplied, otherwise by its scene label.
 function readGrounds(grounds) {
   if (!Array.isArray(grounds) || !grounds.length) {
     throw new TypeError('Expected a nonempty grounds list');
   }
   const events = [];
+  const occurrences = [];
   for (const ground of grounds) {
     requireObject(ground, 'ground');
-    events.push(requireText(ground.event, 'ground event'));
+    const event = requireText(ground.event, 'ground event');
     requireText(ground.locator, 'ground locator');
+    events.push(event);
+    occurrences.push(ground.occurrence === undefined
+      ? event : requireText(ground.occurrence, 'ground occurrence'));
   }
-  return events;
+  return { events, occurrences };
 }
 
 function readWarrant(warrant, hasClaim) {
@@ -62,12 +68,14 @@ function readWarrant(warrant, hasClaim) {
   if (!SCOPES.includes(record.scope)) {
     throw new TypeError(`Expected scope as one of ${SCOPES.join(', ')}`);
   }
+  const grounds = readGrounds(record.grounds);
   return {
     locator: requireText(record.locator, 'warrant locator'),
     authority: requireText(record.authority, 'warrant authority'),
     scope: record.scope,
     predicate: requireText(record.predicate, 'warrant predicate'),
-    events: readGrounds(record.grounds),
+    events: grounds.events,
+    occurrences: grounds.occurrences,
   };
 }
 
@@ -77,29 +85,32 @@ function parseRecord(record) {
   const judgment = requireObject(input.actJudgment, 'act judgment');
   requireText(act.locator, 'act locator');
   const setting = requireText(act.setting, 'act setting');
+  const occurrence = act.occurrence === undefined
+    ? setting : requireText(act.occurrence, 'act occurrence');
   requireText(act.conduct, 'act conduct');
   requireText(judgment.locator, 'act judgment locator');
   requireText(judgment.predicate, 'act judgment predicate');
   const norm = readNorm(input.norm ?? null);
   const personClaim = readClaim(input.personClaim ?? null);
   const warrant = readWarrant(input.warrant ?? null, personClaim !== null);
-  return { act: { setting }, norm, personClaim, warrant };
+  return { act: { setting, occurrence }, norm, personClaim, warrant };
 }
 
 // The warrant state given a claim: no warrant, a supplied norm, a warrant that does not
 // reach the claim, or a person-wide warrant that cites an event outside the act's setting.
-function warrantState(warrant, norm, setting, claim) {
+function warrantState(warrant, norm, actOccurrence, claim) {
   if (warrant === null) {
     return { warrant: norm === null ? 'unobserved' : 'norm-asserted', groundEvents: null };
   }
-  const distinct = [...new Set(warrant.events)];
+  // Distinct boundary identities: the occurrence group when recorded, else the scene label.
+  const distinct = [...new Set(warrant.occurrences)];
   if (warrant.scope !== 'person-wide') {
     return { warrant: 'scope-mismatch', groundEvents: distinct.length };
   }
   if (warrant.predicate !== claim.predicate) {
     return { warrant: 'predicate-mismatch', groundEvents: distinct.length };
   }
-  const outside = distinct.some(event => event !== setting);
+  const outside = distinct.some(occurrence => occurrence !== actOccurrence);
   return {
     warrant: outside ? 'observed' : 'same-setting-only',
     groundEvents: distinct.length,
@@ -112,7 +123,7 @@ export function assessActToPersonWarrant(record) {
   if (personClaim === null) {
     return { normAsserted, warrant: null, groundEvents: null, status: 'act-relative-only' };
   }
-  const state = warrantState(warrant, norm, act.setting, personClaim);
+  const state = warrantState(warrant, norm, act.occurrence, personClaim);
   return {
     normAsserted,
     warrant: state.warrant,
