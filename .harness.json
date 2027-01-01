@@ -1,0 +1,17 @@
+{
+  "schema": "harness.pointer/v1",
+  "lab": "NOMOS",
+  "ssot_repo": "WhoSia/dispatch-hub",
+  "ssot_pin_sha": "41414a5ab8c87d97cf040bdbf126f54c98ce9c99",
+  "verify_cmd": [
+    "PYTHONPATH=src python3 -m unittest discover -s tests",
+    "for f in tests/*.mjs; do node \"$f\" || exit 1; done"
+  ],
+  "lang_policy": "Node ESM 20+ (tools/, src/, tests/) and Python 3.12 (pyproject, src/nomos); binding versioning in docs/VERSIONING_POLICY.md (NOMOS-0.XXX)",
+  "forbidden": [
+    "force-push",
+    "AI trailers (Co-Authored-By)",
+    "bot or GitHub Actions commits",
+    "a version bump without its trigger evidence and next gate"
+  ]
+}
