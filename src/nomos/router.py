@@ -66,11 +66,15 @@ def analyze_router(spec: dict[str, Any]) -> dict[str, Any]:
 
         missing_routes = [rid for rid in [selected, *eligible] if rid and rid not in routes]
         rule_id = str(assignment.get("rule", ""))
-        if missing_routes or (rule_id and rule_id not in rules):
+        selected_outside_eligible = bool(selected) and selected not in eligible
+        if not selected or missing_routes or selected_outside_eligible or (rule_id and rule_id not in rules):
             invalid_refs.append({
+                "field": "assignment",
                 "assignment": aid,
                 "missing_routes": sorted(set(missing_routes)),
                 "missing_rule": rule_id if rule_id and rule_id not in rules else None,
+                "selected_route_missing": not selected,
+                "selected_outside_eligible": selected_outside_eligible,
             })
             continue
 
@@ -113,6 +117,13 @@ def analyze_router(spec: dict[str, Any]) -> dict[str, Any]:
     controlled = sorted(name for name, active in controls.items() if active)
     router_reviewable = bool(spec.get("router_reviewable"))
     router_review_route = spec.get("router_review_route")
+    if router_reviewable and router_review_route and str(router_review_route) not in routes:
+        invalid_refs.append({
+            "field": "router_review_route",
+            "assignment": None,
+            "missing_routes": [str(router_review_route)],
+            "missing_rule": None,
+        })
     concentrated_unreviewable = len(controlled) >= 3 and not router_reviewable
 
     route_effects = {
