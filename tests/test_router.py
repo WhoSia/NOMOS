@@ -46,6 +46,45 @@ class RouterTests(unittest.TestCase):
         report = analyze_router(case)
         self.assertIn("ROUTER_REVIEW_ROUTE_UNSPECIFIED", report["findings"])
 
+    def test_assignment_without_selected_route_is_broken(self):
+        case = load("router_contestable.json")
+        del case["assignments"][0]["selected_route"]
+        report = analyze_router(case)
+        self.assertEqual("INVALID_ROUTING_GRAPH", report["routing_state"])
+        self.assertIn("BROKEN_ROUTING_REFERENCE", report["findings"])
+        gap = report["invalid_references"][0]
+        self.assertEqual("case_a", gap["assignment"])
+        self.assertTrue(gap["selected_route_missing"])
+        self.assertEqual([], gap["missing_routes"])
+
+    def test_selected_route_outside_eligible_set_is_broken(self):
+        case = load("router_contestable.json")
+        case["assignments"][0]["eligible_routes"] = ["deep_review"]
+        case["assignments"][0]["selected_route"] = "ordinary_review"
+        report = analyze_router(case)
+        self.assertEqual("INVALID_ROUTING_GRAPH", report["routing_state"])
+        self.assertTrue(report["invalid_references"][0]["selected_outside_eligible"])
+        self.assertNotIn("case_a", [m["assignment"] for m in report["material_assignments"]])
+
+    def test_dangling_router_review_route_is_broken(self):
+        case = load("router_contestable.json")
+        case["router_review_route"] = "meta_revew"
+        report = analyze_router(case)
+        self.assertEqual("INVALID_ROUTING_GRAPH", report["routing_state"])
+        self.assertEqual(
+            [{"field": "router_review_route", "assignment": None,
+              "missing_routes": ["meta_revew"], "missing_rule": None}],
+            report["invalid_references"],
+        )
+
+    def test_unreviewable_router_ignores_unnamed_review_route(self):
+        case = load("router_contestable.json")
+        case["router_reviewable"] = False
+        case["router_review_route"] = None
+        report = analyze_router(case)
+        self.assertEqual("ROUTING_CONTESTABLE_CANDIDATE", report["routing_state"])
+        self.assertEqual([], report["findings"])
+
 
 if __name__ == "__main__":
     unittest.main()
