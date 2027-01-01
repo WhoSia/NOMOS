@@ -31,8 +31,8 @@ Moved verbatim to [docs/agents/constitution.md](docs/agents/constitution.md) —
 
 Shared research inbox procedure moved verbatim to [docs/agents/knowledge-inbox.md](docs/agents/knowledge-inbox.md) — read it before substantive research.
 
-## Shared harness pointers (`WhoSia/dispatch-hub@84d60f3`, checked 2026-12-30)
-- Task routing lives in `WhoSia/dispatch-hub` `rules/HARNESS_INDEX.json` (sha256 4ba0d2ddecada76fbd2aeea0eeda5b071f0bc4f6aa634851c0bb65ec4a1ac426; identical at `dispatch-hub@84d60f3813d63a30215b964c333e3598c4611240` and `main@92cb0da07c816ae5b1abd051648c87744a5d6e7b`). Read only the rule slice the index names for the task type.
+## Shared harness pointers (`WhoSia/dispatch-hub@41414a5`, checked 2027-01-01)
+- Task routing lives in `WhoSia/dispatch-hub` `rules/HARNESS_INDEX.json` (sha256 de270c19a871b058fc8b30599d327870a0c3bf6ae960c7b837275a5fe76c3542; identical at `dispatch-hub@41414a5ab8c87d97cf040bdbf126f54c98ce9c99` and `main@41414a5ab8c87d97cf040bdbf126f54c98ce9c99`). Read only the rule slice the index names for the task type.
 - **Harness Pack v3**: `GIT_BRANCH_POLICY_V1.json` (micro-commits straight to `main`), `GITHUB_IDENTITY_WHOSIA_V1.json`, `WINDOWS_BAT_PS1_HYGIENE_V1.json`, `SCAN_OCR_AND_CURRICULUM_V1.json`, `CSAT_DIGITIZATION_PIPELINE_V1.json`, `CROSS_MODEL_REVIEW_VERIFY_V1.json`, `DRIVE_BACKUP_AND_ARCHIVE_SAFETY_V1.json`, `TASK_ENVELOPE_V1.json`.
 - **Agent-Agnostic Harness v4** (`pickle_only: false`, `agent_compatibility: [claude, codex, gpt, gemini, local_ollama, human, pickle]`): `KNOWLEDGE_LOOP_V1.json`, `SLOP_GATE_PARITY_V1.json`, `ARCHIVE_BEFORE_RETIRE_V1.json`, `DESIGN_ANTI_BUSY_V1.json`, `SHORTS_SEASON_3EP_V1.json`.
 - Zero-token knowledge loop before substantive research: clone `https://github.com/WhoSia/dispatch-hub`, run `node tools/knowledge_query.mjs --lab NOMOS` and `--ledger` (Node >= 20, stdlib only, 800-token cap), and cite the returned note ids or record that none answers. `ARCHIVE_BEFORE_RETIRE_V1` applies to any file retirement here: zero active references, Drive `NOMOS/_archive/` archive with a SHA-256 round-trip, and only then `git rm`.
