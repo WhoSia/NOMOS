@@ -60,7 +60,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 ## Start here
 
-[AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [VERIFY.md](VERIFY.md)
+[AGENTS.md](AGENTS.md) (thin router → [docs/agents/constitution.md](docs/agents/constitution.md) · [docs/agents/knowledge-inbox.md](docs/agents/knowledge-inbox.md)) · [CLAUDE.md](CLAUDE.md) · [VERIFY.md](VERIFY.md) · [Versioning policy](docs/VERSIONING_POLICY.md)
 
 ## Earlier README
 
